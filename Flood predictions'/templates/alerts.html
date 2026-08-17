@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Alerts - SmartReservoir</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <span>💧</span>
+
+            <h2>
+                SmartReservoir
+            </h2>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}">
+                <span>📊</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('reservoir') }}">
+                <span>💧</span>
+                Reservoir Monitoring
+            </a>
+
+            <a href="{{ url_for('prediction') }}">
+                <span>🔍</span>
+                Flood Prediction
+            </a>
+
+            <a href="{{ url_for('alerts') }}"
+               class="active">
+
+                <span>🔔</span>
+                Alerts
+
+            </a>
+
+            <a href="{{ url_for('reports') }}">
+                <span>📄</span>
+                Reports
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}">
+
+                <span>🚪</span>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Alerts & Warnings
+                </h1>
+
+                <p>
+                    Monitor important reservoir notifications
+                </p>
+
+            </div>
+
+
+            <div class="user-profile">
+
+                <div class="user-avatar">
+                    U
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <small>
+                        System User
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Alert Summary -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🔴
+                </div>
+
+                <div>
+
+                    <p>
+                        Critical Alerts
+                    </p>
+
+                    <h2>
+                        0
+                    </h2>
+
+                    <span>
+                        Immediate action
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🟠
+                </div>
+
+                <div>
+
+                    <p>
+                        Warning Alerts
+                    </p>
+
+                    <h2>
+                        1
+                    </h2>
+
+                    <span>
+                        Monitor closely
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🟢
+                </div>
+
+                <div>
+
+                    <p>
+                        Normal Status
+                    </p>
+
+                    <h2>
+                        1
+                    </h2>
+
+                    <span>
+                        No action required
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Current Alert -->
+
+        <section class="page-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Current Alerts
+                    </h2>
+
+                    <p>
+                        Latest system notifications
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="alert-list">
+
+
+                <div class="alert-item warning">
+
+                    <div class="alert-icon">
+                        ⚠️
+                    </div>
+
+                    <div class="alert-content">
+
+                        <h3>
+                            Water Level Monitoring Alert
+                        </h3>
+
+                        <p>
+                            Reservoir water level is being
+                            closely monitored.
+                        </p>
+
+                        <small>
+                            Today, 10:30 AM
+                        </small>
+
+                    </div>
+
+                    <span class="alert-label">
+                        WARNING
+                    </span>
+
+                </div>
+
+
+                <div class="alert-item success">
+
+                    <div class="alert-icon">
+                        ✓
+                    </div>
+
+                    <div class="alert-content">
+
+                        <h3>
+                            System Status Normal
+                        </h3>
+
+                        <p>
+                            Current reservoir conditions
+                            are within the safe range.
+                        </p>
+
+                        <small>
+                            Today, 10:00 AM
+                        </small>
+
+                    </div>
+
+                    <span class="alert-label">
+                        NORMAL
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- Alert History -->
+
+        <section class="page-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Alert History
+                    </h2>
+
+                    <p>
+                        Previous system alerts
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Alert
+                            </th>
+
+                            <th>
+                                Level
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                        {% if alerts %}
+
+                            {% for alert in alerts %}
+
+                            <tr>
+
+                                <td>
+                                    {{ alert.created_at }}
+                                </td>
+
+                                <td>
+                                    {{ alert.message }}
+                                </td>
+
+                                <td>
+                                    {{ alert.severity }}
+                                </td>
+
+                                <td>
+                                    Active
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <tr>
+
+                                <td>
+                                    Today
+                                </td>
+
+                                <td>
+                                    Water level monitoring alert
+                                </td>
+
+                                <td>
+                                    Warning
+                                </td>
+
+                                <td>
+                                    Active
+                                </td>
+
+                            </tr>
+
+                        {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Water Reservoir Monitoring</title>
+
+    <!-- CONNECT CSS WITH FLASK -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <a href="{{ url_for('index') }}" class="logo">
+            <span class="logo-icon">💧</span>
+            SmartReservoir
+        </a>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Home</a>
+            <a href="{{ url_for('login') }}">Login</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= HERO SECTION ================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <p class="small-title">
+                SMART WATER MANAGEMENT
+            </p>
+
+            <h1>
+                Smart Water Reservoir
+                <span>Monitoring & Flood Prediction</span>
+            </h1>
+
+            <p class="hero-description">
+                A software-based system for monitoring reservoir
+                conditions, analyzing water levels, predicting
+                flood risks, and generating early warnings.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="{{ url_for('login') }}"
+                   class="btn primary-btn">
+                    Get Started
+                </a>
+
+                <a href="#about"
+                   class="btn secondary-btn">
+                    Learn More
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RESERVOIR STATUS CARD -->
+
+        <div class="hero-visual">
+
+            <div class="water-card">
+
+                <div class="water-icon">
+                    💧
+                </div>
+
+                <h3>
+                    Reservoir Status
+                </h3>
+
+                <span class="status-safe">
+                    MONITORING ACTIVE
+                </span>
+
+                <div class="water-level-label">
+
+                    <span>
+                        Water Level
+                    </span>
+
+                    <strong>
+                        {{ reservoir.water_level }}%
+                    </strong>
+
+                </div>
+
+                <div class="progress-bar">
+
+                    <div class="progress-fill"
+                         style="width: {{ reservoir.water_level }}%;">
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= ABOUT SECTION ================= -->
+
+    <section class="about-section"
+             id="about">
+
+        <div class="section-heading">
+
+            <p class="small-title">
+                ABOUT THE SYSTEM
+            </p>
+
+            <h2>
+                Smart Monitoring for Safer Water Management
+            </h2>
+
+            <p>
+                The system provides a centralized web platform
+                to monitor reservoir data and identify possible
+                flood conditions.
+            </p>
+
+        </div>
+
+
+        <div class="feature-grid">
+
+
+            <!-- CARD 1 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    📊
+                </div>
+
+                <h3>
+                    Reservoir Monitoring
+                </h3>
+
+                <p>
+                    Monitor water level, rainfall, inflow,
+                    and outflow information.
+                </p>
+
+            </div>
+
+
+            <!-- CARD 2 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🔍
+                </div>
+
+                <h3>
+                    Water Level Analysis
+                </h3>
+
+                <p>
+                    Analyze current reservoir conditions
+                    and monitor changes in water levels.
+                </p>
+
+            </div>
+
+
+            <!-- CARD 3 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🌧️
+                </div>
+
+                <h3>
+                    Flood Prediction
+                </h3>
+
+                <p>
+                    Analyze rainfall and reservoir data
+                    to identify possible flood risks.
+                </p>
+
+            </div>
+
+
+            <!-- CARD 4 -->
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+                    🚨
+                </div>
+
+                <h3>
+                    Early Alerts
+                </h3>
+
+                <p>
+                    Generate warnings when critical
+                    reservoir conditions are detected.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TECHNOLOGY SECTION ================= -->
+
+    <section class="technology-section">
+
+        <div class="section-heading">
+
+            <p class="small-title">
+                TECHNOLOGIES USED
+            </p>
+
+            <h2>
+                Software Technologies
+            </h2>
+
+            <p>
+                The system is developed using simple and
+                modern web technologies.
+            </p>
+
+        </div>
+
+
+        <div class="technology-grid">
+
+
+            <div class="technology-card">
+
+                <strong>
+                    HTML
+                </strong>
+
+                <span>
+                    Frontend Structure
+                </span>
+
+            </div>
+
+
+            <div class="technology-card">
+
+                <strong>
+                    CSS
+                </strong>
+
+                <span>
+                    User Interface Design
+                </span>
+
+            </div>
+
+
+            <div class="technology-card">
+
+                <strong>
+                    JavaScript
+                </strong>
+
+                <span>
+                    Frontend Interaction
+                </span>
+
+            </div>
+
+
+            <div class="technology-card">
+
+                <strong>
+                    Python
+                </strong>
+
+                <span>
+                    Backend Processing
+                </span>
+
+            </div>
+
+
+            <div class="technology-card">
+
+                <strong>
+                    Flask
+                </strong>
+
+                <span>
+                    Web Framework
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div>
+
+                <h3>
+                    💧 SmartReservoir
+                </h3>
+
+                <p>
+                    Smart Water Reservoir Monitoring
+                    and Flood Prediction System.
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <p>
+                    Software Engineering Course Project
+                </p>
+
+                <p>
+                    © 2026 SmartReservoir
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- CONNECT JAVASCRIPT WITH FLASK -->
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>

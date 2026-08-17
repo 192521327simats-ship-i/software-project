@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reservoir Monitoring - SmartReservoir</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <span>💧</span>
+
+            <h2>
+                SmartReservoir
+            </h2>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}">
+                <span>📊</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('reservoir') }}"
+               class="active">
+
+                <span>💧</span>
+                Reservoir Monitoring
+
+            </a>
+
+            <a href="{{ url_for('prediction') }}">
+
+                <span>🔍</span>
+                Flood Prediction
+
+            </a>
+
+            <a href="{{ url_for('alerts') }}">
+
+                <span>🔔</span>
+                Alerts
+
+            </a>
+
+            <a href="{{ url_for('reports') }}">
+
+                <span>📄</span>
+                Reports
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}">
+
+                <span>🚪</span>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Reservoir Monitoring
+                </h1>
+
+                <p>
+                    Monitor current reservoir conditions
+                </p>
+
+            </div>
+
+
+            <div class="user-profile">
+
+                <div class="user-avatar">
+                    U
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <small>
+                        System User
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Reservoir Information -->
+
+        <section class="page-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Reservoir Information
+                    </h2>
+
+                    <p>
+                        Current reservoir monitoring data
+                    </p>
+
+                </div>
+
+                <span class="status-badge safe">
+                    MONITORING ACTIVE
+                </span>
+
+            </div>
+
+
+            <div class="reservoir-info-grid">
+
+
+                <div class="info-box">
+
+                    <span>
+                        Reservoir Name
+                    </span>
+
+                    <strong>
+                        Smart Reservoir
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>
+                        Location
+                    </span>
+
+                    <strong>
+                        Main Water Zone
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>
+                        Total Capacity
+                    </span>
+
+                    <strong>
+                        100 Million m³
+                    </strong>
+
+                </div>
+
+
+                <div class="info-box">
+
+                    <span>
+                        Current Status
+                    </span>
+
+                    <strong class="safe-text">
+                        Safe
+                    </strong>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- Current Measurements -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon water">
+                    💧
+                </div>
+
+                <div>
+
+                    <p>
+                        Water Level
+                    </p>
+
+                    <h2>
+                        {{ water_level|default('72') }}%
+                    </h2>
+
+                    <span>
+                        Normal
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon rain">
+                    🌧️
+                </div>
+
+                <div>
+
+                    <p>
+                        Rainfall
+                    </p>
+
+                    <h2>
+                        {{ rainfall|default('45') }} mm
+                    </h2>
+
+                    <span>
+                        Current
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon inflow">
+                    ↘️
+                </div>
+
+                <div>
+
+                    <p>
+                        Inflow
+                    </p>
+
+                    <h2>
+                        {{ inflow|default('1200') }}
+                    </h2>
+
+                    <span>
+                        m³/s
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon outflow">
+                    ↗️
+                </div>
+
+                <div>
+
+                    <p>
+                        Outflow
+                    </p>
+
+                    <h2>
+                        {{ outflow|default('850') }}
+                    </h2>
+
+                    <span>
+                        m³/s
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Water Level Analysis -->
+
+        <section class="page-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Water Level Analysis
+                    </h2>
+
+                    <p>
+                        Current water level status
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="level-analysis">
+
+                <div class="level-meter">
+
+                    <div class="meter-value">
+                        72%
+                    </div>
+
+                    <div class="meter-label">
+                        Current Level
+                    </div>
+
+                </div>
+
+
+                <div class="level-information">
+
+                    <div>
+
+                        <span>
+                            Safe Level
+                        </span>
+
+                        <strong>
+                            Below 60%
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Warning Level
+                        </span>
+
+                        <strong>
+                            60% – 80%
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            High Risk
+                        </span>
+
+                        <strong>
+                            80% – 90%
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Critical Level
+                        </span>
+
+                        <strong>
+                            Above 90%
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Last Updated -->
+
+        <div class="last-updated">
+
+            Last updated:
+            <strong>
+                {{ last_updated|default('Today, 10:30 AM') }}
+            </strong>
+
+        </div>
+
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>

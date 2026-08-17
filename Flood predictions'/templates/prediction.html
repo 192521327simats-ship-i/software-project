@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Flood Prediction - SmartReservoir</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <span>💧</span>
+
+            <h2>
+                SmartReservoir
+            </h2>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}">
+                <span>📊</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('reservoir') }}">
+                <span>💧</span>
+                Reservoir Monitoring
+            </a>
+
+            <a href="{{ url_for('prediction') }}"
+               class="active">
+
+                <span>🔍</span>
+                Flood Prediction
+
+            </a>
+
+            <a href="{{ url_for('alerts') }}">
+                <span>🔔</span>
+                Alerts
+            </a>
+
+            <a href="{{ url_for('reports') }}">
+                <span>📄</span>
+                Reports
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}">
+
+                <span>🚪</span>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Flood Prediction
+                </h1>
+
+                <p>
+                    Analyze reservoir conditions and flood risk
+                </p>
+
+            </div>
+
+
+            <div class="user-profile">
+
+                <div class="user-avatar">
+                    U
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <small>
+                        System User
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Prediction Overview -->
+
+        <section class="prediction-layout">
+
+
+            <div class="prediction-main">
+
+
+                <div class="page-card prediction-result">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Current Flood Risk
+                            </h2>
+
+                            <p>
+                                Based on current reservoir conditions
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="prediction-circle">
+
+                        <div>
+                            LOW
+                        </div>
+
+                    </div>
+
+
+                    <h3 class="prediction-title">
+                        Low Flood Risk
+                    </h3>
+
+
+                    <p class="prediction-description">
+
+                        Current reservoir conditions are within
+                        the acceptable range. No immediate flood
+                        threat has been detected.
+
+                    </p>
+
+
+                    <div class="prediction-time">
+
+                        Last prediction:
+                        <strong>
+                            {{ prediction_time|default('Today, 10:30 AM') }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Factors -->
+
+                <div class="page-card">
+
+                    <div class="card-header">
+
+                        <div>
+
+                            <h2>
+                                Prediction Factors
+                            </h2>
+
+                            <p>
+                                Data used for flood-risk analysis
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="factor-list">
+
+
+                        <div class="factor-item">
+
+                            <div class="factor-icon">
+                                💧
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Water Level
+                                </h3>
+
+                                <p>
+                                    Current level: 72%
+                                </p>
+
+                            </div>
+
+                            <span class="factor-status">
+                                Normal
+                            </span>
+
+                        </div>
+
+
+                        <div class="factor-item">
+
+                            <div class="factor-icon">
+                                🌧️
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Rainfall
+                                </h3>
+
+                                <p>
+                                    Current rainfall: 45 mm
+                                </p>
+
+                            </div>
+
+                            <span class="factor-status">
+                                Normal
+                            </span>
+
+                        </div>
+
+
+                        <div class="factor-item">
+
+                            <div class="factor-icon">
+                                ↘️
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Inflow
+                                </h3>
+
+                                <p>
+                                    Current inflow: 1200 m³/s
+                                </p>
+
+                            </div>
+
+                            <span class="factor-status">
+                                Normal
+                            </span>
+
+                        </div>
+
+
+                        <div class="factor-item">
+
+                            <div class="factor-icon">
+                                ↗️
+                            </div>
+
+                            <div>
+
+                                <h3>
+                                    Outflow
+                                </h3>
+
+                                <p>
+                                    Current outflow: 850 m³/s
+                                </p>
+
+                            </div>
+
+                            <span class="factor-status">
+                                Normal
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- Risk Levels -->
+
+            <aside class="risk-card">
+
+                <h2>
+                    Risk Levels
+                </h2>
+
+                <p>
+                    Flood-risk classification
+                </p>
+
+
+                <div class="risk-level low">
+
+                    <span>
+                        LOW
+                    </span>
+
+                    <small>
+                        Normal conditions
+                    </small>
+
+                </div>
+
+
+                <div class="risk-level medium">
+
+                    <span>
+                        MEDIUM
+                    </span>
+
+                    <small>
+                        Increased monitoring
+                    </small>
+
+                </div>
+
+
+                <div class="risk-level high">
+
+                    <span>
+                        HIGH
+                    </span>
+
+                    <small>
+                        Warning condition
+                    </small>
+
+                </div>
+
+
+                <div class="risk-level critical">
+
+                    <span>
+                        CRITICAL
+                    </span>
+
+                    <small>
+                        Immediate action required
+                    </small>
+
+                </div>
+
+
+            </aside>
+
+
+        </section>
+
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,829 @@
+/* =========================================================
+   SMART WATER RESERVOIR MONITORING SYSTEM
+   COMPLETE CSS
+========================================================= */
+
+/* ---------- RESET ---------- */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f8fb;
+    color: #17324d;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar {
+    height: 72px;
+    width: 100%;
+    background: #ffffff;
+    border-bottom: 1px solid #e2eaf0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 21px;
+    font-weight: bold;
+    color: #075985;
+}
+
+.logo-icon {
+    width: 40px;
+    height: 40px;
+    background: #e0f2fe;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.navbar nav a {
+    color: #526678;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.navbar nav a:hover {
+    color: #0284c7;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    min-height: 610px;
+    padding: 80px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 60px;
+    background: linear-gradient(
+        135deg,
+        #effaff 0%,
+        #ffffff 55%,
+        #ecfeff 100%
+    );
+}
+
+.hero-content {
+    width: 58%;
+}
+
+.small-title {
+    color: #0284c7;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    line-height: 1.15;
+    color: #12344d;
+    margin-bottom: 24px;
+}
+
+.hero h1 span {
+    display: block;
+    color: #0284c7;
+}
+
+.hero-description {
+    max-width: 700px;
+    color: #62778a;
+    font-size: 17px;
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: #0284c7;
+    color: #ffffff;
+}
+
+.primary-btn:hover {
+    background: #0369a1;
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background: #ffffff;
+    color: #0284c7;
+    border: 1px solid #bae6fd;
+}
+
+.secondary-btn:hover {
+    background: #f0f9ff;
+}
+
+
+/* =========================================================
+   WATER STATUS CARD
+========================================================= */
+
+.hero-visual {
+    width: 36%;
+    display: flex;
+    justify-content: center;
+}
+
+.water-card {
+    width: 340px;
+    background: #ffffff;
+    border: 1px solid #e1ebf1;
+    border-radius: 20px;
+    padding: 34px;
+    box-shadow: 0 18px 45px rgba(15, 72, 100, 0.12);
+}
+
+.water-icon {
+    width: 62px;
+    height: 62px;
+    background: #e0f2fe;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 31px;
+    margin-bottom: 18px;
+}
+
+.water-card h3 {
+    font-size: 21px;
+    color: #173b56;
+    margin-bottom: 12px;
+}
+
+.status-safe {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+.water-level-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #687b8d;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+.water-level-label strong {
+    color: #0284c7;
+    font-size: 19px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 12px;
+    background: #e5edf3;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: #0284c7;
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+.about-section {
+    padding: 90px 7%;
+    background: #ffffff;
+}
+
+.technology-section {
+    padding: 90px 7%;
+    background: #f4f8fb;
+}
+
+.section-heading {
+    max-width: 760px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: #173b56;
+    margin-bottom: 13px;
+}
+
+.section-heading p {
+    color: #6b7f90;
+    font-size: 15px;
+}
+
+
+/* =========================================================
+   FEATURE CARDS
+========================================================= */
+
+.feature-grid {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    background: #f8fbfd;
+    border: 1px solid #e1ebf1;
+    border-radius: 15px;
+    padding: 27px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(15, 72, 100, 0.09);
+    border-color: #bae6fd;
+}
+
+.feature-icon {
+    width: 54px;
+    height: 54px;
+    background: #e0f2fe;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    color: #173b56;
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.feature-card p {
+    color: #687b8d;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   TECHNOLOGY CARDS
+========================================================= */
+
+.technology-grid {
+    max-width: 1050px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 18px;
+}
+
+.technology-card {
+    background: #ffffff;
+    padding: 25px 15px;
+    text-align: center;
+    border: 1px solid #e1ebf1;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.technology-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(15, 72, 100, 0.08);
+}
+
+.technology-card strong {
+    display: block;
+    color: #0284c7;
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.technology-card span {
+    color: #718096;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard-page {
+    min-height: 100vh;
+    background: #f4f8fb;
+}
+
+.dashboard-container {
+    width: 90%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 40px 0;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.dashboard-header h1 {
+    font-size: 30px;
+    color: #173b56;
+}
+
+.dashboard-header p {
+    color: #718096;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.dashboard-card {
+    background: #ffffff;
+    border: 1px solid #e1ebf1;
+    border-radius: 14px;
+    padding: 25px;
+    box-shadow: 0 5px 18px rgba(15, 72, 100, 0.05);
+}
+
+.dashboard-card h3 {
+    color: #718096;
+    font-size: 13px;
+    margin-bottom: 9px;
+}
+
+.dashboard-card .value {
+    font-size: 30px;
+    font-weight: bold;
+    color: #0284c7;
+}
+
+.dashboard-card .unit {
+    color: #718096;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   STATUS BADGES
+========================================================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 6px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.status-badge.safe {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status-badge.medium {
+    background: #fef3c7;
+    color: #a16207;
+}
+
+.status-badge.high {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.status-badge.critical {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e1ebf1;
+    border-radius: 14px;
+    margin-top: 25px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #f0f9ff;
+    color: #075985;
+    text-align: left;
+    padding: 15px;
+    font-size: 13px;
+}
+
+td {
+    padding: 15px;
+    border-top: 1px solid #edf2f7;
+    color: #526678;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   LOGIN
+========================================================= */
+
+.login-page {
+    min-height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #effaff,
+        #f8fcff
+    );
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+.login-card {
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 18px;
+    border: 1px solid #e1ebf1;
+    box-shadow: 0 18px 45px rgba(15, 72, 100, 0.12);
+}
+
+.login-card h1 {
+    text-align: center;
+    color: #173b56;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 28px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #425466;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #ccd9e2;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #0284c7;
+    box-shadow: 0 0 0 3px #e0f2fe;
+}
+
+.login-button {
+    width: 100%;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    background: #0284c7;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-button:hover {
+    background: #0369a1;
+}
+
+
+/* =========================================================
+   ALERTS
+========================================================= */
+
+.alert-item {
+    background: #ffffff;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    border-left: 5px solid #0284c7;
+    box-shadow: 0 5px 15px rgba(15, 72, 100, 0.05);
+}
+
+.alert-item h3 {
+    color: #173b56;
+    margin-bottom: 5px;
+}
+
+.alert-item p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.alert-item.warning {
+    border-left-color: #f59e0b;
+}
+
+.alert-item.danger {
+    border-left-color: #dc2626;
+}
+
+.alert-item.success {
+    border-left-color: #16a34a;
+}
+
+
+/* =========================================================
+   PREDICTION
+========================================================= */
+
+.prediction-card {
+    max-width: 650px;
+    margin: 30px auto;
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e1ebf1;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(15, 72, 100, 0.06);
+}
+
+.prediction-result {
+    font-size: 36px;
+    font-weight: bold;
+    color: #0284c7;
+    margin: 20px 0;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.action-button {
+    border: none;
+    padding: 10px 18px;
+    border-radius: 7px;
+    background: #0284c7;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action-button:hover {
+    background: #0369a1;
+    transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer {
+    background: #102a43;
+    color: #ffffff;
+    padding: 45px 7%;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.footer-content h3 {
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.footer-content p {
+    color: #b9c9d6;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   NOTIFICATION
+========================================================= */
+
+.system-notification {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    min-width: 280px;
+    padding: 15px 18px;
+    background: #173b56;
+    color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    z-index: 9999;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.3s;
+}
+
+.system-notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 1000px) {
+
+    .hero {
+        padding: 60px 5%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .technology-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+@media (max-width: 700px) {
+
+    .navbar {
+        height: auto;
+        padding: 15px 5%;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-visual {
+        width: 100%;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .technology-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .water-card {
+        width: 100%;
+    }
+
+    .technology-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .login-card {
+        padding: 25px;
+    }
+}

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - SmartReservoir</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <span>💧</span>
+
+            <h2>
+                SmartReservoir
+            </h2>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}"
+               class="active">
+
+                <span>📊</span>
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('reservoir') }}">
+
+                <span>💧</span>
+                Reservoir Monitoring
+
+            </a>
+
+
+            <a href="{{ url_for('prediction') }}">
+
+                <span>🔍</span>
+                Flood Prediction
+
+            </a>
+
+
+            <a href="{{ url_for('alerts') }}">
+
+                <span>🔔</span>
+                Alerts
+
+            </a>
+
+
+            <a href="{{ url_for('reports') }}">
+
+                <span>📄</span>
+                Reports
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}">
+
+                <span>🚪</span>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+
+    <main class="main-content">
+
+
+        <!-- Top Bar -->
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Dashboard
+                </h1>
+
+                <p>
+                    Smart Water Reservoir Monitoring System
+                </p>
+
+            </div>
+
+
+            <div class="user-profile">
+
+                <div class="user-avatar">
+                    U
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <small>
+                        System User
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Welcome -->
+
+        <section class="welcome-card">
+
+            <div>
+
+                <p class="small-title">
+                    MONITORING DASHBOARD
+                </p>
+
+                <h2>
+                    Welcome to Smart Reservoir Monitoring
+                </h2>
+
+                <p>
+                    Monitor reservoir conditions and check
+                    current flood-risk information.
+                </p>
+
+            </div>
+
+            <div class="welcome-icon">
+                🌊
+            </div>
+
+        </section>
+
+
+        <!-- Statistics -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon water">
+                    💧
+                </div>
+
+                <div>
+
+                    <p>
+                        Water Level
+                    </p>
+
+                    <h2>
+                        {{ water_level|default('72') }}%
+                    </h2>
+
+                    <span class="positive">
+                        Normal Range
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon rain">
+                    🌧️
+                </div>
+
+                <div>
+
+                    <p>
+                        Rainfall
+                    </p>
+
+                    <h2>
+                        {{ rainfall|default('45') }} mm
+                    </h2>
+
+                    <span>
+                        Current Reading
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon inflow">
+                    ↘️
+                </div>
+
+                <div>
+
+                    <p>
+                        Inflow
+                    </p>
+
+                    <h2>
+                        {{ inflow|default('1200') }}
+                    </h2>
+
+                    <span>
+                        m³/s
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon outflow">
+                    ↗️
+                </div>
+
+                <div>
+
+                    <p>
+                        Outflow
+                    </p>
+
+                    <h2>
+                        {{ outflow|default('850') }}
+                    </h2>
+
+                    <span>
+                        m³/s
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Main Dashboard Grid -->
+
+        <section class="dashboard-grid">
+
+
+            <!-- Water Level -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Water Level
+                        </h3>
+
+                        <p>
+                            Current reservoir capacity
+                        </p>
+
+                    </div>
+
+                    <span class="status-badge safe">
+                        SAFE
+                    </span>
+
+                </div>
+
+
+                <div class="large-number">
+
+                    {{ water_level|default('72') }}%
+
+                </div>
+
+
+                <div class="large-progress">
+
+                    <div
+                        class="large-progress-fill"
+                        style="width:72%;">
+
+                    </div>
+
+                </div>
+
+
+                <div class="level-details">
+
+                    <span>
+                        Minimum: 30%
+                    </span>
+
+                    <span>
+                        Critical: 90%
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- Flood Risk -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+
+                        <h3>
+                            Flood Risk
+                        </h3>
+
+                        <p>
+                            Current prediction
+                        </p>
+
+                    </div>
+
+                    <span class="status-badge medium">
+                        LOW
+                    </span>
+
+                </div>
+
+
+                <div class="risk-display">
+
+                    <div class="risk-circle">
+                        LOW
+                    </div>
+
+                    <p>
+                        Current conditions indicate
+                        a low flood risk.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Quick Actions -->
+
+        <section class="quick-section">
+
+            <div class="section-heading-small">
+
+                <h2>
+                    Quick Actions
+                </h2>
+
+                <p>
+                    Access important system functions
+                </p>
+
+            </div>
+
+
+            <div class="quick-grid">
+
+
+                <a href="{{ url_for('reservoir') }}"
+                   class="quick-card">
+
+                    <span>
+                        💧
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Monitor Reservoir
+                        </h3>
+
+                        <p>
+                            View current reservoir data
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <a href="{{ url_for('prediction') }}"
+                   class="quick-card">
+
+                    <span>
+                        🔍
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            Check Prediction
+                        </h3>
+
+                        <p>
+                            View flood-risk prediction
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <a href="{{ url_for('alerts') }}"
+                   class="quick-card">
+
+                    <span>
+                        🔔
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            View Alerts
+                        </h3>
+
+                        <p>
+                            Check warning messages
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <a href="{{ url_for('reports') }}"
+                   class="quick-card">
+
+                    <span>
+                        📄
+                    </span>
+
+                    <div>
+
+                        <h3>
+                            View Reports
+                        </h3>
+
+                        <p>
+                            Check monitoring history
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>

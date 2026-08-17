@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Reports - SmartReservoir</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+
+<body class="dashboard-page">
+
+
+    <!-- Sidebar -->
+
+    <aside class="sidebar">
+
+        <div class="sidebar-logo">
+
+            <span>💧</span>
+
+            <h2>
+                SmartReservoir
+            </h2>
+
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <a href="{{ url_for('dashboard') }}">
+
+                <span>📊</span>
+                Dashboard
+
+            </a>
+
+
+            <a href="{{ url_for('reservoir') }}">
+
+                <span>💧</span>
+                Reservoir Monitoring
+
+            </a>
+
+
+            <a href="{{ url_for('prediction') }}">
+
+                <span>🔍</span>
+                Flood Prediction
+
+            </a>
+
+
+            <a href="{{ url_for('alerts') }}">
+
+                <span>🔔</span>
+                Alerts
+
+            </a>
+
+
+            <a href="{{ url_for('reports') }}"
+               class="active">
+
+                <span>📄</span>
+                Reports
+
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <a href="{{ url_for('logout') }}">
+
+                <span>🚪</span>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- Main -->
+
+    <main class="main-content">
+
+
+        <header class="topbar">
+
+            <div>
+
+                <h1>
+                    Reports & History
+                </h1>
+
+                <p>
+                    View reservoir monitoring and prediction history
+                </p>
+
+            </div>
+
+
+            <div class="user-profile">
+
+                <div class="user-avatar">
+                    U
+                </div>
+
+                <div>
+
+                    <strong>
+                        Administrator
+                    </strong>
+
+                    <small>
+                        System User
+                    </small>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- Report Summary -->
+
+        <section class="stats-grid">
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon water">
+                    💧
+                </div>
+
+                <div>
+
+                    <p>
+                        Monitoring Records
+                    </p>
+
+                    <h2>
+                        {{ monitoring_count|default('24') }}
+                    </h2>
+
+                    <span>
+                        Total records
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🔍
+                </div>
+
+                <div>
+
+                    <p>
+                        Predictions
+                    </p>
+
+                    <h2>
+                        {{ prediction_count|default('18') }}
+                    </h2>
+
+                    <span>
+                        Total predictions
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="stat-card">
+
+                <div class="stat-icon">
+                    🔔
+                </div>
+
+                <div>
+
+                    <p>
+                        Alerts
+                    </p>
+
+                    <h2>
+                        {{ alert_count|default('6') }}
+                    </h2>
+
+                    <span>
+                        Total alerts
+                    </span>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+        <!-- Monitoring History -->
+
+        <section class="page-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Monitoring History
+                    </h2>
+
+                    <p>
+                        Recent reservoir records
+                    </p>
+
+                </div>
+
+
+                <button class="btn secondary-btn"
+                        onclick="window.print()">
+
+                    Print Report
+
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                Date
+                            </th>
+
+                            <th>
+                                Water Level
+                            </th>
+
+                            <th>
+                                Rainfall
+                            </th>
+
+                            <th>
+                                Inflow
+                            </th>
+
+                            <th>
+                                Outflow
+                            </th>
+
+                            <th>
+                                Status
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+
+                        {% if records %}
+
+                            {% for record in records %}
+
+                            <tr>
+
+                                <td>
+                                    {{ record.recorded_at }}
+                                </td>
+
+                                <td>
+                                    {{ record.water_level }}%
+                                </td>
+
+                                <td>
+                                    {{ record.rainfall }} mm
+                                </td>
+
+                                <td>
+                                    {{ record.inflow }} m³/s
+                                </td>
+
+                                <td>
+                                    {{ record.outflow }} m³/s
+                                </td>
+
+                                <td>
+
+                                    <span class="status-badge safe">
+                                        {{ record.status }}
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        {% else %}
+
+                            <tr>
+
+                                <td>
+                                    Today
+                                </td>
+
+                                <td>
+                                    72%
+                                </td>
+
+                                <td>
+                                    45 mm
+                                </td>
+
+                                <td>
+                                    1200 m³/s
+                                </td>
+
+                                <td>
+                                    850 m³/s
+                                </td>
+
+                                <td>
+
+                                    <span class="status-badge safe">
+                                        Safe
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    Yesterday
+                                </td>
+
+                                <td>
+                                    68%
+                                </td>
+
+                                <td>
+                                    38 mm
+                                </td>
+
+                                <td>
+                                    1100 m³/s
+                                </td>
+
+                                <td>
+                                    800 m³/s
+                                </td>
+
+                                <td>
+
+                                    <span class="status-badge safe">
+                                        Safe
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+
+                            <tr>
+
+                                <td>
+                                    Previous Day
+                                </td>
+
+                                <td>
+                                    61%
+                                </td>
+
+                                <td>
+                                    32 mm
+                                </td>
+
+                                <td>
+                                    950 m³/s
+                                </td>
+
+                                <td>
+                                    780 m³/s
+                                </td>
+
+                                <td>
+
+                                    <span class="status-badge safe">
+                                        Safe
+                                    </span>
+
+                                </td>
+
+                            </tr>
+
+                        {% endif %}
+
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- Prediction History -->
+
+        <section class="page-card">
+
+            <div class="card-header">
+
+                <div>
+
+                    <h2>
+                        Flood Prediction History
+                    </h2>
+
+                    <p>
+                        Previous flood-risk predictions
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="prediction-history">
+
+
+                <div class="history-item">
+
+                    <div class="history-date">
+                        Today
+                    </div>
+
+                    <div class="history-info">
+
+                        <strong>
+                            Low Risk
+                        </strong>
+
+                        <span>
+                            Water level: 72%
+                        </span>
+
+                    </div>
+
+                    <span class="status-badge safe">
+                        LOW
+                    </span>
+
+                </div>
+
+
+                <div class="history-item">
+
+                    <div class="history-date">
+                        Yesterday
+                    </div>
+
+                    <div class="history-info">
+
+                        <strong>
+                            Low Risk
+                        </strong>
+
+                        <span>
+                            Water level: 68%
+                        </span>
+
+                    </div>
+
+                    <span class="status-badge safe">
+                        LOW
+                    </span>
+
+                </div>
+
+
+                <div class="history-item">
+
+                    <div class="history-date">
+                        Previous Day
+                    </div>
+
+                    <div class="history-info">
+
+                        <strong>
+                            Medium Risk
+                        </strong>
+
+                        <span>
+                            Water level: 81%
+                        </span>
+
+                    </div>
+
+                    <span class="status-badge medium">
+                        MEDIUM
+                    </span>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/script.js') }}">
+    </script>
+
+</body>
+
+</html>
